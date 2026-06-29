@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cinema-bg text-cinema-text font-sans;
+    min-height: 100vh;
+    background-image: radial-gradient(ellipse at top, #1a0a05 0%, #0D0D0D 70%);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #1A1A1A;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #D85A30;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #F07050;
+  }
+
+  input, textarea, select {
+    @apply bg-cinema-card border border-cinema-border text-cinema-text rounded-lg px-4 py-3 w-full outline-none transition-all duration-200;
+  }
+  input:focus, textarea:focus, select:focus {
+    @apply border-cinema-orange ring-1 ring-cinema-orange ring-opacity-50;
+  }
+  input::placeholder, textarea::placeholder {
+    @apply text-cinema-muted;
+  }
+}
+
+@layer components {
+  /* Buttons */
+  .btn-primary {
+    @apply text-white font-semibold px-6 py-3 rounded-xl
+           hover:opacity-90 active:scale-95 transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed shadow-lg;
+    background-image: linear-gradient(135deg, #D85A30 0%, #F07050 100%);
+  }
+  .btn-secondary {
+    @apply border border-cinema-orange text-cinema-orange font-semibold px-6 py-3 rounded-xl
+           hover:bg-cinema-orange hover:text-white active:scale-95 transition-all duration-200;
+  }
+  .btn-ghost {
+    @apply text-cinema-muted font-medium px-4 py-2 rounded-lg
+           hover:text-cinema-text hover:bg-cinema-card transition-all duration-200;
+  }
+  .btn-danger {
+    @apply bg-red-600 text-white font-semibold px-6 py-3 rounded-xl
+           hover:bg-red-700 active:scale-95 transition-all duration-200;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-cinema-card border border-cinema-border rounded-2xl overflow-hidden
+           transition-all duration-300 hover:border-cinema-orange/30;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1 hover:shadow-2xl hover:shadow-cinema-orange/10;
+  }
+
+  /* Tags / Pills */
+  .tag {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium;
+  }
+  .tag-orange {
+    @apply tag bg-cinema-orange/20 text-cinema-orange border border-cinema-orange/30;
+  }
+  .tag-gray {
+    @apply tag bg-cinema-border text-cinema-muted;
+  }
+  .tag-green {
+    @apply tag bg-green-500/20 text-green-400 border border-green-500/30;
+  }
+
+  /* Filter chips */
+  .chip {
+    @apply px-4 py-1.5 rounded-full text-sm font-medium border transition-all duration-200 cursor-pointer select-none;
+  }
+  .chip-active {
+    @apply chip border-cinema-orange text-white;
+    background-image: linear-gradient(135deg, #D85A30 0%, #F07050 100%);
+  }
+  .chip-inactive {
+    @apply chip border-cinema-border text-cinema-muted hover:border-cinema-orange/50 hover:text-cinema-text;
+  }
+
+  /* Avatar */
+  .avatar {
+    @apply rounded-full flex items-center justify-center font-bold text-white uppercase flex-shrink-0;
+    background: linear-gradient(135deg, #D85A30 0%, #B84A20 100%);
+  }
+
+  /* Section heading */
+  .section-heading {
+    @apply text-2xl font-bold text-cinema-text mb-1;
+  }
+  .section-sub {
+    @apply text-cinema-muted text-sm;
+  }
+
+  /* Skeleton shimmer */
+  .skeleton {
+    border-radius: 0.5rem;
+    background: linear-gradient(90deg, #1A1A1A 25%, #252525 50%, #1A1A1A 75%);
+    background-size: 1000px 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* Message bubbles */
+  .bubble-sent {
+    @apply text-white rounded-2xl rounded-br-sm px-4 py-2.5 max-w-xs ml-auto;
+    background-image: linear-gradient(135deg, #D85A30 0%, #F07050 100%);
+  }
+  .bubble-received {
+    @apply bg-cinema-card border border-cinema-border text-cinema-text rounded-2xl rounded-bl-sm px-4 py-2.5 max-w-xs;
+  }
+}
+
+/* Animations */
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out both;
+  }
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out both;
+  }
+  .animate-pulse-soft {
+    animation: pulseSoft 2s ease-in-out infinite;
+  }
+}
+
+/* Glassmorphism for modals / overlays */
+.glass {
+  background: rgba(26, 26, 26, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(216, 90, 48, 0.15);
+}
+
+/* Orange glow on active elements */
+.glow-orange {
+  box-shadow: 0 0 20px rgba(216, 90, 48, 0.3);
+}
+
+/* Keyframes */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.7; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -1000px 0; }
+  100% { background-position:  1000px 0; }
+}
